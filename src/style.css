@@ -2344,3 +2344,33 @@ html[data-theme='light'] .offline-banner {
 .boot-offline {
   margin-top: 8px;
 }
+
+#further-reading,
+#further-reading * {
+  box-sizing: border-box;
+}
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--hero-text);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 {
+  margin-top: 0;
+}
+#further-reading ul {
+  padding-left: 1.25rem;
+}
+#further-reading li + li {
+  margin-top: 0.9rem;
+}
+#further-reading a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}

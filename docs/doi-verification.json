@@ -1,0 +1,38 @@
+{
+  "checkedUtc": "2026-12-21T11:23:49.897473+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL269",
+      "catalogRowAtCheck": 377,
+      "doi": "10.1007/s00145-019-09319-x",
+      "crossrefDoi": "10.1007/s00145-019-09319-x",
+      "title": "TFHE: Fast Fully Homomorphic Encryption Over the Torus",
+      "authors": ["Ilaria Chillotti", "Nicolas Gama", "Mariya Georgieva", "Malika Izabachène"],
+      "year": 2020,
+      "publisher": "Springer Science and Business Media LLC",
+      "venue": "Journal of Cryptology",
+      "crossrefPages": "34-91",
+      "officialSource": "https://link.springer.com/article/10.1007/s00145-019-09319-x",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/s00145-019-09319-x",
+      "editionNote": "The journal volume is dated 2020; first online publication is 25 April 2019. Catalog CL269 is the 2018 ePrint 2018/421 entry. These are related editions, not a PDF-byte-equivalence claim.",
+      "crossrefOnlineYear": 2019,
+      "catalogYearAtCheck": 2018
+    },
+    {
+      "catalogId": "CL342",
+      "catalogRowAtCheck": 452,
+      "doi": "10.1007/978-3-642-13190-5_2",
+      "crossrefDoi": "10.1007/978-3-642-13190-5_2",
+      "title": "Fully Homomorphic Encryption over the Integers",
+      "authors": ["Marten van Dijk", "Craig Gentry", "Shai Halevi", "Vinod Vaikuntanathan"],
+      "year": 2010,
+      "publisher": "Springer Berlin Heidelberg",
+      "venue": "Advances in Cryptology – EUROCRYPT 2010",
+      "crossrefPages": "24-43",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-642-13190-5_2",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-13190-5_2",
+      "editionNote": "The DOI identifies the EUROCRYPT 2010 proceedings chapter. Catalog CL342 identifies ePrint 2009/616, a distinct preprint edition; no PDF-byte-equivalence or hardness review is claimed."
+    }
+  ]
+}

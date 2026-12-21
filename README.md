@@ -144,3 +144,14 @@ TypeScript · Vite · [TFHE-rs](https://github.com/zama-ai/tfhe-rs) (Zama) WebAs
 _Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite._
 
 _"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31_
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **TFHE construction.** Ilaria Chillotti, Nicolas Gama, Mariya Georgieva, Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of Cryptology, 2020, pp. 34-91. [doi:10.1007/s00145-019-09319-x](https://doi.org/10.1007/s00145-019-09319-x). Journal edition, 2020; first published online in 2019. This is a construction reference, not a claim that the paper specifies every TFHE-rs API or parameter choice.
+- **Integer-based homomorphic encryption.** Marten van Dijk, Craig Gentry, Shai Halevi, Vinod Vaikuntanathan. Fully Homomorphic Encryption over the Integers. Advances in Cryptology – EUROCRYPT 2010, 2010, pp. 24-43. [doi:10.1007/978-3-642-13190-5_2](https://doi.org/10.1007/978-3-642-13190-5_2). Reference for the separately documented DGHV-inspired local bench; its bounded adaptation is distinct from the paper’s scheme.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
