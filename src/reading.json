@@ -14,5 +14,21 @@
     "catalogId": "CL342",
     "checkedUtc": "2026-12-21",
     "note": "Reference for the separately documented DGHV-inspired local bench; its bounded adaptation is distinct from the paper’s scheme."
+  },
+  {
+    "label": "FHEW bootstrapping predecessor",
+    "citation": "Léo Ducas, Daniele Micciancio. FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology — EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015.",
+    "doi": "10.1007/978-3-662-46800-5_24",
+    "catalogId": "CL489",
+    "checkedUtc": "2026-12-22",
+    "note": "Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast bootstrapping line developed by TFHE. It is design background, not a parameter, serialization or performance specification for the current TFHE-rs service."
+  },
+  {
+    "label": "Original fully homomorphic construction",
+    "citation": "Craig Gentry. Fully homomorphic encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of Computing, pp. 169–178, 2009.",
+    "doi": "10.1145/1536414.1536440",
+    "catalogId": "CL10321",
+    "checkedUtc": "2026-12-22",
+    "note": "Gentry’s original fully homomorphic construction introduces the bootstrapping foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate integer toy in this lab are different constructions and should be read with their own references."
   }
 ]

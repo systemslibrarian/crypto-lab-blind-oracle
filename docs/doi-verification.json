@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T11:23:49.897473+00:00",
+  "checkedUtc": "2026-12-22T01:42:54.231343+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -33,6 +33,79 @@
       "officialSource": "https://link.springer.com/chapter/10.1007/978-3-642-13190-5_2",
       "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-642-13190-5_2",
       "editionNote": "The DOI identifies the EUROCRYPT 2010 proceedings chapter. Catalog CL342 identifies ePrint 2009/616, a distinct preprint edition; no PDF-byte-equivalence or hardness review is claimed."
+    },
+    {
+      "doi": "10.1007/978-3-662-46800-5_24",
+      "crossrefDoi": "10.1007/978-3-662-46800-5_24",
+      "title": "FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second",
+      "authors": ["Léo Ducas", "Daniele Micciancio"],
+      "editors": [],
+      "year": 2015,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Léo Ducas, Daniele Micciancio. FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology — EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/978-3-662-46800-5_24",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-662-46800-5_24",
+      "catalogId": "CL489",
+      "checkedUtc": "2026-12-22T01:42:54.231149+00:00",
+      "catalogRowAtCheck": 600,
+      "catalogIdentityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted."
+    },
+    {
+      "doi": "10.1145/1536414.1536440",
+      "crossrefDoi": "10.1145/1536414.1536440",
+      "title": "Fully homomorphic encryption using ideal lattices",
+      "authors": ["Craig Gentry"],
+      "editors": [],
+      "year": 2009,
+      "publisher": "ACM",
+      "citation": "Craig Gentry. Fully homomorphic encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of Computing, pp. 169–178, 2009.",
+      "officialSource": "https://dl.acm.org/doi/10.1145/1536414.1536440",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/1536414.1536440",
+      "catalogId": "CL10321",
+      "checkedUtc": "2026-12-22T01:42:54.231333+00:00",
+      "primaryMetadataSource": "https://api.crossref.org/works/10.1145/1536414.1536440",
+      "editionNote": "Publisher-deposited Crossref metadata verified. The ACM landing page was unavailable through the browsing tool; no publisher-PDF equivalence is asserted.",
+      "catalogRowAtCheck": 33734,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:42:54.231342+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1007/s00145-019-09319-x",
+        "catalogId": "CL269",
+        "catalogRowAtCheck": 377,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted.",
+        "selectionReason": "Journal edition, 2020; first published online in 2019. This is a construction reference, not a claim that the paper specifies every TFHE-rs API or parameter choice."
+      },
+      {
+        "doi": "10.1007/978-3-642-13190-5_2",
+        "catalogId": "CL342",
+        "catalogRowAtCheck": 452,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted.",
+        "selectionReason": "Reference for the separately documented DGHV-inspired local bench; its bounded adaptation is distinct from the paper’s scheme."
+      },
+      {
+        "doi": "10.1007/978-3-662-46800-5_24",
+        "catalogId": "CL489",
+        "catalogRowAtCheck": 600,
+        "catalogReviewStatusAtCheck": "Read",
+        "identityStatus": "Current catalog title and author identity matched to the separately verified published DOI edition. The catalog record has no DOI in its DOI field; publisher and preprint byte equivalence is not asserted.",
+        "selectionReason": "Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast bootstrapping line developed by TFHE. It is design background, not a parameter, serialization or performance specification for the current TFHE-rs service."
+      },
+      {
+        "doi": "10.1145/1536414.1536440",
+        "catalogId": "CL10321",
+        "catalogRowAtCheck": 33734,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Gentry’s original fully homomorphic construction introduces the bootstrapping foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate integer toy in this lab are different constructions and should be read with their own references."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four catalog work selection for privacy-preserving constructions and their implementation components. Original construction papers preferred; comparison and historical readings labeled, preprint/published editions distinguished, no new scientific review or attack work."
 }
