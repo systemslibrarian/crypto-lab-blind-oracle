@@ -53,7 +53,7 @@
     "doi": "10.1145/3658644.3690341",
     "catalogId": "CL8406",
     "checkedUtc": "2026-12-23",
-    "note": "When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. Like the reaction attack above, it is a reason this page never sends a decrypted result back to the Oracle."
+    "note": "When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. The attacker has to see those decryptions; this page keeps every decrypted result in the browser and sends none back to the Oracle."
   },
   {
     "label": "Power side channel on FHE encryption",
@@ -61,6 +61,6 @@
     "doi": "10.23919/date54114.2022.9774724",
     "catalogId": "CL3065",
     "checkedUtc": "2026-12-23",
-    "note": "The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) reveals the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there."
+    "note": "The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) can reveal the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there."
   }
 ]
