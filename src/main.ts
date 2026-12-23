@@ -16,6 +16,7 @@ import {
   type FheContext,
   type EncryptedValue
 } from './clientFhe'
+import { trackExhibitStrip } from './exhibitStrip'
 import { base64ToHex, base64ToUint8Array, ciphertextFingerprint } from './encoding'
 import { OracleLog } from './oracleLog'
 import { StateMachine } from './stateMachine'
@@ -767,3 +768,4 @@ toyAInput.addEventListener('input', toyReset)
 toyBInput.addEventListener('input', toyReset)
 
 void boot()
+trackExhibitStrip()

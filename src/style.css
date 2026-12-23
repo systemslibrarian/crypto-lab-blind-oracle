@@ -2508,6 +2508,9 @@ html[data-theme='light'] .offline-banner {
   }
 }
 @media (max-width: 560px) {
+  .cl-hero {
+    padding: 0 16px;
+  }
   .exhibit-strip {
     margin: 0 16px;
   }

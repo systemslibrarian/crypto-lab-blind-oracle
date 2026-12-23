@@ -779,6 +779,19 @@
 
       <div class="system-status" aria-live="polite">STATE: <span data-state>BOOTING</span></div>
       <p class="error" id="form-error" data-error role="alert" hidden></p>
+
+      <details class="devtools-panel">
+        <summary>◆ OPEN DEVTOOLS → NETWORK TAB</summary>
+        <div class="devtools-content">
+          <p>Watch the real ciphertext blobs travel over the wire.</p>
+          <p><code>POST /compute/add</code> ← your two encrypted values</p>
+          <p><code>← ctResult</code> → encrypted sum the server cannot read</p>
+          <div class="last-request" data-last-request hidden>
+            <p class="req-label">Last request payload preview:</p>
+            <pre data-req-preview></pre>
+          </div>
+        </div>
+      </details>
     </main>
 
     <aside class="result-bar" data-result-bar>
@@ -842,19 +855,6 @@
       </div>
       <button class="action action-green" data-close-info>[ CLOSE ]</button>
     </dialog>
-
-    <details class="devtools-panel">
-      <summary>◆ OPEN DEVTOOLS → NETWORK TAB</summary>
-      <div class="devtools-content">
-        <p>Watch the real ciphertext blobs travel over the wire.</p>
-        <p><code>POST /compute/add</code> ← your two encrypted values</p>
-        <p><code>← ctResult</code> → encrypted sum the server cannot read</p>
-        <div class="last-request" data-last-request hidden>
-          <p class="req-label">Last request payload preview:</p>
-          <pre data-req-preview></pre>
-        </div>
-      </div>
-    </details>
 
     <!-- The end of the page: Further reading and Related demos, written by scripts/reading-sync.mjs
          (npm run reading:write), then the verse on one line. Prettier leaves this block as written, so
