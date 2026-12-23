@@ -293,7 +293,37 @@
           </p>
         </aside>
       </header>
-      <section class="zone zone-questioner" aria-labelledby="questioner-heading">
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li>
+            <a class="exhibit-strip-item" href="#questioner"
+              ><span class="exhibit-strip-num" aria-hidden="true">01</span> The Questioner</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#wire"
+              ><span class="exhibit-strip-num" aria-hidden="true">02</span> Encrypted wire</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#oracle"
+              ><span class="exhibit-strip-num" aria-hidden="true">03</span> The Blind Oracle</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#correspondence"
+              ><span class="exhibit-strip-num" aria-hidden="true">04</span> Plaintext world vs
+              ciphertext world</a
+            >
+          </li>
+          <li>
+            <a class="exhibit-strip-item" href="#toy-multiply"
+              ><span class="exhibit-strip-num" aria-hidden="true">05</span> Local multiply bench</a
+            >
+          </li>
+        </ol>
+      </nav>
+      <section class="zone zone-questioner" id="questioner" aria-labelledby="questioner-heading">
         <h2 class="zone-label zone-label-green" id="questioner-heading">THE QUESTIONER</h2>
         <p class="zone-subtext zone-subtext-green">Your keys. Your values. Your world.</p>
 
@@ -377,7 +407,7 @@
         </div>
       </section>
 
-      <section class="zone zone-wire" aria-labelledby="wire-heading">
+      <section class="zone zone-wire" id="wire" aria-labelledby="wire-heading">
         <h2 class="zone-label zone-label-wire" id="wire-heading">ENCRYPTED WIRE</h2>
         <div class="scheme-badge">
           <span>TFHE-rs · Programmable Bootstrapping · True FHE</span>
@@ -448,7 +478,7 @@
         </div>
       </section>
 
-      <section class="zone zone-oracle" aria-labelledby="oracle-heading">
+      <section class="zone zone-oracle" id="oracle" aria-labelledby="oracle-heading">
         <h2 class="zone-label zone-label-orange" id="oracle-heading">THE BLIND ORACLE</h2>
         <p class="zone-subtext zone-subtext-orange">
           Evaluation key only. Cannot decrypt.
@@ -511,7 +541,7 @@
         ></div>
       </section>
 
-      <section class="zone zone-correspondence" aria-labelledby="corr-heading">
+      <section class="zone zone-correspondence" id="correspondence" aria-labelledby="corr-heading">
         <h2 class="zone-label zone-label-wire" id="corr-heading">
           PLAINTEXT WORLD vs CIPHERTEXT WORLD
         </h2>
@@ -746,6 +776,9 @@
 
         <p class="toy-verdict" data-toy-verdict hidden></p>
       </section>
+
+      <div class="system-status" aria-live="polite">STATE: <span data-state>BOOTING</span></div>
+      <p class="error" id="form-error" data-error role="alert" hidden></p>
     </main>
 
     <aside class="result-bar" data-result-bar>
@@ -758,9 +791,6 @@
         <button class="action action-ghost" data-reset>[ RESET ]</button>
       </div>
     </aside>
-
-    <div class="system-status" aria-live="polite">STATE: <span data-state>BOOTING</span></div>
-    <p class="error" id="form-error" data-error role="alert" hidden></p>
 
     <!-- Dedicated screen-reader announcer for the final result. The visible
          number animates ~60fps; announcing it directly would flood assistive
@@ -826,8 +856,9 @@
       </div>
     </details>
 
-    <!-- Further reading and Related demos are written by scripts/reading-sync.mjs (npm run reading:write);
-         prettier leaves this block as the script writes it, so npm run reading:check and format:check agree. -->
+    <!-- The end of the page: Further reading and Related demos, written by scripts/reading-sync.mjs
+         (npm run reading:write), then the verse on one line. Prettier leaves this block as written, so
+         npm run reading:check and format:check agree. -->
     <!-- prettier-ignore -->
     <div class="page-end">
     <!-- BEGIN GENERATED FURTHER READING -->
@@ -862,42 +893,11 @@
   </nav>
 
 <!-- END GENERATED RELATED DEMOS -->
-    </div>
 
-    <footer class="app-footer">
-      <p class="footer-links">
-        Related demos:
-        <a
-          href="https://systemslibrarian.github.io/crypto-lab-ckks-lab/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >CKKS approximate FHE for encrypted inference</a
-        >
-        ·
-        <a
-          href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >BGV/BFV with noise budget and SIMD batching</a
-        >
-        ·
-        <a
-          href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >additively homomorphic encryption for private aggregation</a
-        >
-        ·
-        <a
-          href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >ElGamal homomorphism and re-randomization</a
-        >
-      </p>
-      Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians
-      10:31
+    <footer class="scripture-footer">
+      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
     </footer>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

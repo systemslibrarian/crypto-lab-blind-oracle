@@ -102,19 +102,6 @@ html[data-theme='light'] .skip-link {
   color: #f3fbf7;
 }
 
-.app-footer {
-  text-align: center;
-  padding: 1.5rem;
-  font-size: 0.85rem;
-  margin-top: 2rem;
-}
-
-/* Footer links pick up the theme accent; the UA default link blue fails
-   contrast on the dark canvas (~2.1:1). --green is 15.5:1 dark / 5.8:1 light. */
-.footer-links a {
-  color: var(--green);
-}
-
 .app-grid {
   position: relative;
   display: grid;
@@ -2345,32 +2332,191 @@ html[data-theme='light'] .offline-banner {
   margin-top: 8px;
 }
 
+/* ── The shared page layout: exhibit strip, Further reading, Related demos, verse ── */
+
+/* The shared names these blocks use, mapped to this lab's palette. --border is --border-strong:
+   4.0:1 on --surface, 3.4:1 on a hovered strip cell, 4.3:1 on the page; --text-dim is 8.6:1 or more. */
+.exhibit-strip,
 #further-reading,
-#further-reading * {
+.related-demos,
+.scripture-footer {
+  --surface: color-mix(in srgb, var(--green) 5%, var(--bg));
+  --text: var(--hero-text);
+  --text-dim: #a9c4bc;
+  --accent: var(--green);
+  --border: var(--border-strong);
+}
+
+/* The strip is the exhibit grid's first full-width row after the hero, inset like the zones' content.
+   --strip-line is the cell boundary (--border-strong here). Each cell draws its own top and left line;
+   the list draws the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip {
+  --strip-line: var(--control-border, var(--border-strong, var(--border)));
+  grid-column: 1 / -1;
+  margin: 0 22px;
+}
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li {
+  display: flex;
+}
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.65rem 0.7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--text-dim);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+.exhibit-strip-item:hover {
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+}
+.exhibit-strip-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.exhibit-strip-item[aria-current='true'] {
+  border-bottom-color: var(--accent);
+}
+
+/* The strip's links land each exhibit just under the sticky top bar. */
+.zone[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* The page is a full-width grid of exhibit zones whose content sits 22px in (16px on a phone).
+   The end of the page shares that column: each block spans <main>'s full width and insets its
+   content like the zones. Further reading is a band ruled above and below, like the zone separators. */
+#further-reading,
+.related-demos,
+.scripture-footer {
   box-sizing: border-box;
 }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  background: var(--bg);
-  color: var(--hero-text);
-  overflow-wrap: anywhere;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 22px 1rem;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
 }
-#further-reading h2 {
-  margin-top: 0;
+#further-reading h2,
+.related-demos h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+#further-reading > p {
+  margin: 0 0 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.55;
 }
 #further-reading ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
   padding-left: 1.25rem;
 }
-#further-reading li + li {
-  margin-top: 0.9rem;
+#further-reading li {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
+/* The UA link blue fails contrast on this dark canvas; links take the accent and stay underlined. */
 #further-reading a {
-  color: var(--green);
-  text-decoration: underline;
+  color: var(--accent);
   text-underline-offset: 0.12em;
+}
+.related-demos {
+  margin: 0 0 1.5rem;
+  padding: 0 22px;
+  color: var(--text);
+}
+.related-demos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.related-demos a {
+  display: inline-block;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible {
+  border-color: var(--accent);
+  text-decoration: underline;
+}
+/* The dev-tools note is a bar fixed to the bottom of the viewport (about 45px tall); the extra 3rem
+   below the verse keeps the verse clear of it when the page is scrolled to the end. */
+.scripture-footer {
+  margin: 0;
+  padding: 1.25rem 22px calc(2.5rem + 3rem);
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  text-align: center;
+}
+.scripture-footer p {
+  margin: 0.35rem 0;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .exhibit-strip > ol {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 560px) {
+  .exhibit-strip {
+    margin: 0 16px;
+  }
+  #further-reading {
+    padding: 1rem 16px 0.85rem;
+  }
+  .related-demos,
+  .scripture-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 }
