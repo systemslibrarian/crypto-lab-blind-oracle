@@ -3,3 +3,4 @@ node_modules
 *.tsbuildinfo
 package-lock.json
 public/coi-serviceworker.js
+scripts/reading-sync.mjs

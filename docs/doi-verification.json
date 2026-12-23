@@ -67,6 +67,68 @@
       "editionNote": "Publisher-deposited Crossref metadata verified. The ACM landing page was unavailable through the browsing tool; no publisher-PDF equivalence is asserted.",
       "catalogRowAtCheck": 33734,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "catalogId": "EP2021-0091",
+      "doi": "10.1007/978-3-030-78086-9_1",
+      "title": "Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks",
+      "authors": ["Ilaria Chillotti", "Marc Joye", "Pascal Paillier"],
+      "year": 2021,
+      "venue": "Cyber Security Cryptography and Machine Learning (CSCML 2021)",
+      "publisher": "Springer Science+Business Media",
+      "pages": "1-19",
+      "citation": "Ilaria Chillotti, Marc Joye, Pascal Paillier. Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks. Cyber Security Cryptography and Machine Learning (CSCML 2021), pp. 1–19, 2021.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-78086-9_1"
+    },
+    {
+      "catalogId": "CL28244",
+      "doi": "10.1007/978-3-031-70903-6_23",
+      "title": "“Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE",
+      "authors": [
+        "Bhuvnesh Chaturvedi",
+        "Anirban Chakraborty",
+        "Ayantika Chatterjee",
+        "Debdeep Mukhopadhyay"
+      ],
+      "year": 2024,
+      "venue": "Computer Security – ESORICS 2024",
+      "publisher": "Springer Science+Business Media",
+      "pages": "457-477",
+      "citation": "Bhuvnesh Chaturvedi, Anirban Chakraborty, Ayantika Chatterjee, Debdeep Mukhopadhyay. “Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE. Computer Security – ESORICS 2024, pp. 457–477, 2024.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-031-70903-6_23"
+    },
+    {
+      "catalogId": "CL8406",
+      "doi": "10.1145/3658644.3690341",
+      "title": "Attacks Against the IND-CPA D Security of Exact FHE Schemes",
+      "authors": [
+        "Jung Hee Cheon",
+        "Hyeongmin Choe",
+        "Alain Passelègue",
+        "Damien Stehlé",
+        "Elias Suvanto"
+      ],
+      "year": 2024,
+      "venue": "Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security",
+      "publisher": "Association for Computing Machinery",
+      "pages": "2505-2519",
+      "citation": "Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3658644.3690341"
+    },
+    {
+      "catalogId": "CL3065",
+      "doi": "10.23919/date54114.2022.9774724",
+      "title": "RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library",
+      "authors": ["Furkan Aydin", "Emre Karabulut", "Seetal Potluri", "Erdem Alkim", "Aydin Aysu"],
+      "year": 2022,
+      "venue": "2022 Design, Automation & Test in Europe Conference & Exhibition (DATE)",
+      "pages": "1527-1532",
+      "citation": "Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE), pp. 1527–1532, 2022.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.23919/date54114.2022.9774724"
     }
   ],
   "catalogSelection": {

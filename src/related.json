@@ -1,0 +1,6 @@
+[
+  { "id": "ckks-lab", "title": "CKKS Lab" },
+  { "id": "fhe-arena", "title": "FHE Arena" },
+  { "id": "paillier-gate", "title": "Paillier Gate" },
+  { "id": "elgamal-plain", "title": "ElGamal Plain" }
+]

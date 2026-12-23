@@ -71,13 +71,6 @@ npm run dev
 
 In development, `/api` is proxied to the hosted backend via Vite (see `vite.config.ts`), so the demo works out of the box. To point at a different backend, set `VITE_API_URL` (for example in `.env.development`). TFHE-rs requires `SharedArrayBuffer`, which needs a cross-origin-isolated context; the bundled `coi-serviceworker` sets the required COOP/COEP headers automatically on GitHub Pages and `vite dev`.
 
-## Related Demos
-
-- [crypto-lab-ckks-lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/) — CKKS approximate FHE for encrypted inference.
-- [crypto-lab-fhe-arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/) — BGV/BFV with noise budget and SIMD batching.
-- [crypto-lab-paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) — additively homomorphic encryption for private aggregation.
-- [crypto-lab-elgamal-plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) — ElGamal homomorphism and re-randomization.
-
 ## How It Works
 
 ```
@@ -149,11 +142,28 @@ _"So whether you eat or drink or whatever you do, do it all for the glory of God
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **TFHE construction.** Ilaria Chillotti, Nicolas Gama, Mariya Georgieva, Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of Cryptology, 2020, pp. 34-91. [doi:10.1007/s00145-019-09319-x](https://doi.org/10.1007/s00145-019-09319-x). Journal edition, 2020; first published online in 2019. This is a construction reference, not a claim that the paper specifies every TFHE-rs API or parameter choice.
+- **Programmable bootstrapping.** Ilaria Chillotti, Marc Joye, Pascal Paillier. Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks. Cyber Security Cryptography and Machine Learning (CSCML 2021), pp. 1–19, 2021. [doi:10.1007/978-3-030-78086-9_1](https://doi.org/10.1007/978-3-030-78086-9_1). Chillotti, Joye and Paillier’s paper on programmable bootstrapping in TFHE, applied to homomorphic inference of deep neural networks. Programmable bootstrapping is the noise reset that, as the page explains, TFHE-rs runs on every block operation of the Oracle’s encrypted add.
 - **Integer-based homomorphic encryption.** Marten van Dijk, Craig Gentry, Shai Halevi, Vinod Vaikuntanathan. Fully Homomorphic Encryption over the Integers. Advances in Cryptology – EUROCRYPT 2010, 2010, pp. 24-43. [doi:10.1007/978-3-642-13190-5_2](https://doi.org/10.1007/978-3-642-13190-5_2). Reference for the separately documented DGHV-inspired local bench; its bounded adaptation is distinct from the paper’s scheme.
 - **FHEW bootstrapping predecessor.** Léo Ducas, Daniele Micciancio. FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology — EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015. [doi:10.1007/978-3-662-46800-5_24](https://doi.org/10.1007/978-3-662-46800-5_24). Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast bootstrapping line developed by TFHE. It is design background, not a parameter, serialization or performance specification for the current TFHE-rs service.
 - **Original fully homomorphic construction.** Craig Gentry. Fully homomorphic encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of Computing, pp. 169–178, 2009. [doi:10.1145/1536414.1536440](https://doi.org/10.1145/1536414.1536440). Gentry’s original fully homomorphic construction introduces the bootstrapping foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate integer toy in this lab are different constructions and should be read with their own references.
+- **Reaction-based key recovery on FHE.** Bhuvnesh Chaturvedi, Anirban Chakraborty, Ayantika Chatterjee, Debdeep Mukhopadhyay. “Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE. Computer Security – ESORICS 2024, pp. 457–477, 2024. [doi:10.1007/978-3-031-70903-6_23](https://doi.org/10.1007/978-3-031-70903-6_23). From the authors of the attack linked in the page’s “When the server is malicious” note: full key recovery against FHE, TFHE included, by a malicious server that learns from how the client reacts to the results it returns. It is why this page keeps the decrypted result and its match verdict in the browser.
+- **Key recovery from shared decryptions.** Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024. [doi:10.1145/3658644.3690341](https://doi.org/10.1145/3658644.3690341). When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. Like the reaction attack above, it is a reason this page never sends a decrypted result back to the Oracle.
+- **Power side channel on FHE encryption.** Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation & Test in Europe Conference & Exhibition (DATE), pp. 1527–1532, 2022. [doi:10.23919/date54114.2022.9774724](https://doi.org/10.23919/date54114.2022.9774724). The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) reveals the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [CKKS Lab](https://systemslibrarian.github.io/crypto-lab-ckks-lab/)
+- [FHE Arena](https://systemslibrarian.github.io/crypto-lab-fhe-arena/)
+- [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/)
+- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
+
+<!-- END GENERATED RELATED DEMOS -->

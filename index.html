@@ -826,67 +826,43 @@
       </div>
     </details>
 
+    <!-- Further reading and Related demos are written by scripts/reading-sync.mjs (npm run reading:write);
+         prettier leaves this block as the script writes it, so npm run reading:check and format:check agree. -->
+    <!-- prettier-ignore -->
+    <div class="page-end">
     <!-- BEGIN GENERATED FURTHER READING -->
 
-    <section id="further-reading" aria-labelledby="further-reading-title">
-      <h2 id="further-reading-title">Further reading</h2>
-      <p>Construction references for TFHE and the separate integer-based teaching model.</p>
-      <ul role="list">
-        <li role="listitem">
-          <strong>TFHE construction.</strong> Ilaria Chillotti, Nicolas Gama, Mariya Georgieva,
-          Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of
-          Cryptology, 2020, pp. 34-91.
-          <a
-            href="https://doi.org/10.1007/s00145-019-09319-x"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.1007/s00145-019-09319-x</a
-          >. Journal edition, 2020; first published online in 2019. This is a construction
-          reference, not a claim that the paper specifies every TFHE-rs API or parameter choice.
-        </li>
-        <li role="listitem">
-          <strong>Integer-based homomorphic encryption.</strong> Marten van Dijk, Craig Gentry, Shai
-          Halevi, Vinod Vaikuntanathan. Fully Homomorphic Encryption over the Integers. Advances in
-          Cryptology – EUROCRYPT 2010, 2010, pp. 24-43.
-          <a
-            href="https://doi.org/10.1007/978-3-642-13190-5_2"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.1007/978-3-642-13190-5_2</a
-          >. Reference for the separately documented DGHV-inspired local bench; its bounded
-          adaptation is distinct from the paper’s scheme.
-        </li>
-        <li role="listitem">
-          <strong>FHEW bootstrapping predecessor.</strong> Léo Ducas, Daniele Micciancio. FHEW:
-          Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology —
-          EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015.
-          <a
-            href="https://doi.org/10.1007/978-3-662-46800-5_24"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.1007/978-3-662-46800-5_24</a
-          >. Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast
-          bootstrapping line developed by TFHE. It is design background, not a parameter,
-          serialization or performance specification for the current TFHE-rs service.
-        </li>
-        <li role="listitem">
-          <strong>Original fully homomorphic construction.</strong> Craig Gentry. Fully homomorphic
-          encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of
-          Computing, pp. 169–178, 2009.
-          <a
-            href="https://doi.org/10.1145/1536414.1536440"
-            target="_blank"
-            rel="noopener noreferrer"
-            >doi:10.1145/1536414.1536440</a
-          >. Gentry’s original fully homomorphic construction introduces the bootstrapping
-          foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate
-          integer toy in this lab are different constructions and should be read with their own
-          references.
-        </li>
-      </ul>
-    </section>
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>TFHE construction.</strong> Ilaria Chillotti, Nicolas Gama, Mariya Georgieva, Malika Izabachène. TFHE: Fast Fully Homomorphic Encryption Over the Torus. Journal of Cryptology, 2020, pp. 34-91. <a href="https://doi.org/10.1007/s00145-019-09319-x" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-019-09319-x</a>. Journal edition, 2020; first published online in 2019. This is a construction reference, not a claim that the paper specifies every TFHE-rs API or parameter choice.</li>
+      <li><strong>Programmable bootstrapping.</strong> Ilaria Chillotti, Marc Joye, Pascal Paillier. Programmable Bootstrapping Enables Efficient Homomorphic Inference of Deep Neural Networks. Cyber Security Cryptography and Machine Learning (CSCML 2021), pp. 1–19, 2021. <a href="https://doi.org/10.1007/978-3-030-78086-9_1" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-78086-9_1</a>. Chillotti, Joye and Paillier’s paper on programmable bootstrapping in TFHE, applied to homomorphic inference of deep neural networks. Programmable bootstrapping is the noise reset that, as the page explains, TFHE-rs runs on every block operation of the Oracle’s encrypted add.</li>
+      <li><strong>Integer-based homomorphic encryption.</strong> Marten van Dijk, Craig Gentry, Shai Halevi, Vinod Vaikuntanathan. Fully Homomorphic Encryption over the Integers. Advances in Cryptology – EUROCRYPT 2010, 2010, pp. 24-43. <a href="https://doi.org/10.1007/978-3-642-13190-5_2" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-13190-5_2</a>. Reference for the separately documented DGHV-inspired local bench; its bounded adaptation is distinct from the paper’s scheme.</li>
+      <li><strong>FHEW bootstrapping predecessor.</strong> Léo Ducas, Daniele Micciancio. FHEW: Bootstrapping Homomorphic Encryption in Less Than a Second. Advances in Cryptology — EUROCRYPT 2015, LNCS 9056, pp. 617–640, 2015. <a href="https://doi.org/10.1007/978-3-662-46800-5_24" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-662-46800-5_24</a>. Ducas and Micciancio’s FHEW construction is a direct predecessor for the fast bootstrapping line developed by TFHE. It is design background, not a parameter, serialization or performance specification for the current TFHE-rs service.</li>
+      <li><strong>Original fully homomorphic construction.</strong> Craig Gentry. Fully homomorphic encryption using ideal lattices. Proceedings of the 41st Annual ACM Symposium on Theory of Computing, pp. 169–178, 2009. <a href="https://doi.org/10.1145/1536414.1536440" target="_blank" rel="noopener noreferrer">doi:10.1145/1536414.1536440</a>. Gentry’s original fully homomorphic construction introduces the bootstrapping foundation for evaluating on encrypted data. The modern TFHE-rs path and the separate integer toy in this lab are different constructions and should be read with their own references.</li>
+      <li><strong>Reaction-based key recovery on FHE.</strong> Bhuvnesh Chaturvedi, Anirban Chakraborty, Ayantika Chatterjee, Debdeep Mukhopadhyay. “Ask and Thou Shall Receive”: Reaction-Based Full Key Recovery Attacks on FHE. Computer Security – ESORICS 2024, pp. 457–477, 2024. <a href="https://doi.org/10.1007/978-3-031-70903-6_23" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-031-70903-6_23</a>. From the authors of the attack linked in the page’s “When the server is malicious” note: full key recovery against FHE, TFHE included, by a malicious server that learns from how the client reacts to the results it returns. It is why this page keeps the decrypted result and its match verdict in the browser.</li>
+      <li><strong>Key recovery from shared decryptions.</strong> Jung Hee Cheon, Hyeongmin Choe, Alain Passelègue, Damien Stehlé, Elias Suvanto. Attacks Against the IND-CPA-D Security of Exact FHE Schemes. Proceedings of the 2024 ACM SIGSAC Conference on Computer and Communications Security (CCS ’24), pp. 2505–2519, 2024. <a href="https://doi.org/10.1145/3658644.3690341" target="_blank" rel="noopener noreferrer">doi:10.1145/3658644.3690341</a>. When an exact FHE scheme allows a noticeable chance of incorrect decryption, an attacker who sees the decryptions of ciphertexts computed from its own encryptions can recover the key; the paper simulates the attack on the TFHE-rs default parameters of the time. Like the reaction attack above, it is a reason this page never sends a decrypted result back to the Oracle.</li>
+      <li><strong>Power side channel on FHE encryption.</strong> Furkan Aydin, Emre Karabulut, Seetal Potluri, Erdem Alkim, Aydin Aysu. RevEAL: Single-Trace Side-Channel Leakage of the SEAL Homomorphic Encryption Library. 2022 Design, Automation &amp; Test in Europe Conference &amp; Exhibition (DATE), pp. 1527–1532, 2022. <a href="https://doi.org/10.23919/date54114.2022.9774724" target="_blank" rel="noopener noreferrer">doi:10.23919/date54114.2022.9774724</a>. The first side-channel attack on homomorphic encryption: one power measurement of the Gaussian sampling in Microsoft SEAL’s BFV encryption (before v3.6) reveals the whole message. Encryption is the step this page runs on the client, and the page states that it does not establish side-channel resistance there.</li>
+    </ul>
+  </section>
 
-    <!-- END GENERATED FURTHER READING -->
+<!-- END GENERATED FURTHER READING -->
+
+    <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ckks-lab/">CKKS Lab</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-fhe-arena/">FHE Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">Paillier Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">ElGamal Plain</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+    </div>
 
     <footer class="app-footer">
       <p class="footer-links">
