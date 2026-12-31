@@ -125,7 +125,9 @@ export async function computeAdd(
       if (response.status === 400) {
         const category = rejectionCategory(errorMsg)
         const message = errorMsg ?? 'Oracle rejected the request'
-        throw category === 'ciphertext' ? new InvalidCiphertextError(message) : new OracleRejectedError(category, message)
+        throw category === 'ciphertext'
+          ? new InvalidCiphertextError(message)
+          : new OracleRejectedError(category, message)
       }
       throw new OracleOfflineError(errorMsg ?? `Oracle unavailable (HTTP ${response.status})`)
     }

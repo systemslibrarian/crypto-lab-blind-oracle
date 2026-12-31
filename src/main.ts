@@ -562,7 +562,8 @@ computeButton.addEventListener('click', async () => {
     if (error instanceof OracleRejectedError) {
       setError(
         {
-          'server-key': 'Oracle rejected the evaluation (server) key. This usually means the page and the Oracle run different TFHE versions.',
+          'server-key':
+            'Oracle rejected the evaluation (server) key. This usually means the page and the Oracle run different TFHE versions.',
           ciphertext: 'Oracle rejected ciphertext payload.',
           version: 'Oracle does not support the TFHE version this page sent.',
           request: 'Oracle rejected the request.'

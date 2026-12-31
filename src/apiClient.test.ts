@@ -107,13 +107,17 @@ describe('computeAdd', () => {
   })
 
   it('throws InvalidCiphertextError when a 400 says the ciphertext was invalid', async () => {
-    fetchMock.mockResolvedValue(mockResponse({ ok: false, status: 400, body: { error: 'Invalid ciphertext' } }))
+    fetchMock.mockResolvedValue(
+      mockResponse({ ok: false, status: 400, body: { error: 'Invalid ciphertext' } })
+    )
     await expect(computeAdd('key', 'ctA', 'ctB')).rejects.toBeInstanceOf(InvalidCiphertextError)
-    fetchMock.mockResolvedValue(mockResponse({ ok: false, status: 400, body: { error: 'Invalid base64 in ctB' } }))
+    fetchMock.mockResolvedValue(
+      mockResponse({ ok: false, status: 400, body: { error: 'Invalid base64 in ctB' } })
+    )
     await expect(computeAdd('key', 'ctA', 'ctB')).rejects.toBeInstanceOf(InvalidCiphertextError)
   })
 
-  it('keeps the Oracle\'s reason for other 400s instead of blaming the ciphertext', async () => {
+  it("keeps the Oracle's reason for other 400s instead of blaming the ciphertext", async () => {
     const cases: Array<[string | undefined, string]> = [
       ['Invalid server key', 'server-key'],
       ['Invalid base64 in serverKey', 'server-key'],
