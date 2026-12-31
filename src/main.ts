@@ -1,10 +1,11 @@
 import './style.css'
 import {
   checkHealth,
+  COMPUTE_TIMEOUT_MS,
   computeAdd,
-  InvalidCiphertextError,
   OracleInitializingError,
   OracleOfflineError,
+  OracleRejectedError,
   OracleTimeoutError
 } from './apiClient'
 import { animateCountUp, WireAnimator } from './animations'
@@ -551,15 +552,22 @@ computeButton.addEventListener('click', async () => {
       : `The Oracle computed on ciphertext only. Decrypted locally, the result is ${resultValue}, which does NOT match the plaintext track's ${plainSum}.`
   } catch (error) {
     if (error instanceof OracleTimeoutError) {
-      setError('Oracle timed out after 45s. Use retry.')
+      setError(`Oracle timed out after ${COMPUTE_TIMEOUT_MS / 1000}s. Use retry.`)
       return
     }
     if (error instanceof OracleOfflineError) {
       setError('Oracle is offline. Check API deployment.')
       return
     }
-    if (error instanceof InvalidCiphertextError) {
-      setError('Oracle rejected ciphertext payload.')
+    if (error instanceof OracleRejectedError) {
+      setError(
+        {
+          'server-key': 'Oracle rejected the evaluation (server) key. This usually means the page and the Oracle run different TFHE versions.',
+          ciphertext: 'Oracle rejected ciphertext payload.',
+          version: 'Oracle does not support the TFHE version this page sent.',
+          request: 'Oracle rejected the request.'
+        }[error.category]
+      )
       return
     }
     if (error instanceof OracleInitializingError) {

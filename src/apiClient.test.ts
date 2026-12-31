@@ -5,6 +5,7 @@ import {
   OracleOfflineError,
   InvalidCiphertextError,
   OracleInitializingError,
+  OracleRejectedError,
   OracleTimeoutError
 } from './apiClient'
 
@@ -105,9 +106,31 @@ describe('computeAdd', () => {
     await expect(computeAdd('key', 'ctA', 'ctB')).rejects.toBeInstanceOf(OracleInitializingError)
   })
 
-  it('throws InvalidCiphertextError on HTTP 400', async () => {
-    fetchMock.mockResolvedValue(mockResponse({ ok: false, status: 400, body: { error: 'bad ct' } }))
+  it('throws InvalidCiphertextError when a 400 says the ciphertext was invalid', async () => {
+    fetchMock.mockResolvedValue(mockResponse({ ok: false, status: 400, body: { error: 'Invalid ciphertext' } }))
     await expect(computeAdd('key', 'ctA', 'ctB')).rejects.toBeInstanceOf(InvalidCiphertextError)
+    fetchMock.mockResolvedValue(mockResponse({ ok: false, status: 400, body: { error: 'Invalid base64 in ctB' } }))
+    await expect(computeAdd('key', 'ctA', 'ctB')).rejects.toBeInstanceOf(InvalidCiphertextError)
+  })
+
+  it('keeps the Oracle\'s reason for other 400s instead of blaming the ciphertext', async () => {
+    const cases: Array<[string | undefined, string]> = [
+      ['Invalid server key', 'server-key'],
+      ['Invalid base64 in serverKey', 'server-key'],
+      ['Unsupported tfheVersion; expected 0.8 or 1.8', 'version'],
+      [undefined, 'request']
+    ]
+    for (const [error, category] of cases) {
+      fetchMock.mockResolvedValue(
+        error === undefined
+          ? mockResponse({ ok: false, status: 400, nonJson: true })
+          : mockResponse({ ok: false, status: 400, body: { error } })
+      )
+      const thrown = await computeAdd('key', 'ctA', 'ctB').catch((e: unknown) => e)
+      expect(thrown, String(error)).toBeInstanceOf(OracleRejectedError)
+      expect(thrown, String(error)).not.toBeInstanceOf(InvalidCiphertextError)
+      expect((thrown as OracleRejectedError).category, String(error)).toBe(category)
+    }
   })
 
   it('throws OracleOfflineError on other HTTP errors', async () => {

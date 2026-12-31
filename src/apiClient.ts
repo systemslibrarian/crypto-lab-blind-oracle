@@ -11,11 +11,38 @@ export interface ComputeResult {
 }
 
 export class OracleOfflineError extends Error {}
-export class InvalidCiphertextError extends Error {}
+
+/** What an HTTP 400 from the Oracle was about, from its bounded `error` text. */
+export type OracleRejection = 'server-key' | 'ciphertext' | 'version' | 'request'
+
+export function rejectionCategory(errorText: string | undefined): OracleRejection {
+  if (!errorText) return 'request'
+  if (/server ?key/i.test(errorText)) return 'server-key'
+  if (/ciphertext|\bct[AB]\b/i.test(errorText)) return 'ciphertext'
+  if (/version/i.test(errorText)) return 'version'
+  return 'request'
+}
+
+/** The Oracle refused the request (HTTP 400); `category` keeps the reason it gave. */
+export class OracleRejectedError extends Error {
+  constructor(
+    readonly category: OracleRejection,
+    message: string
+  ) {
+    super(message)
+  }
+}
+/** A 400 whose reason was the ciphertexts themselves. */
+export class InvalidCiphertextError extends OracleRejectedError {
+  constructor(message: string) {
+    super('ciphertext', message)
+  }
+}
 export class OracleInitializingError extends Error {}
 export class OracleTimeoutError extends Error {}
 
-const DEFAULT_TIMEOUT_MS = 120000 // Increased for FHE computation
+/** How long one /compute/add may take before it is aborted. */
+export const COMPUTE_TIMEOUT_MS = 120000 // Increased for FHE computation
 
 /**
  * Fetch with a hard timeout that actually aborts the underlying request
@@ -79,7 +106,7 @@ export async function computeAdd(
           tfheVersion: '1.8'
         })
       },
-      DEFAULT_TIMEOUT_MS
+      COMPUTE_TIMEOUT_MS
     )
 
     const elapsed = Math.round(performance.now() - started)
@@ -96,7 +123,9 @@ export async function computeAdd(
         throw new OracleInitializingError(errorMsg ?? 'Oracle initializing')
       }
       if (response.status === 400) {
-        throw new InvalidCiphertextError(errorMsg ?? 'Invalid ciphertext')
+        const category = rejectionCategory(errorMsg)
+        const message = errorMsg ?? 'Oracle rejected the request'
+        throw category === 'ciphertext' ? new InvalidCiphertextError(message) : new OracleRejectedError(category, message)
       }
       throw new OracleOfflineError(errorMsg ?? `Oracle unavailable (HTTP ${response.status})`)
     }
@@ -128,7 +157,7 @@ export async function computeAdd(
       throw error
     }
 
-    if (error instanceof InvalidCiphertextError || error instanceof OracleInitializingError) {
+    if (error instanceof OracleRejectedError || error instanceof OracleInitializingError) {
       throw error
     }
 
