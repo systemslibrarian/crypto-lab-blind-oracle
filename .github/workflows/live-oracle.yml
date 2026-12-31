@@ -1,0 +1,26 @@
+name: Live Oracle check
+
+# The deploy gate mocks the Oracle, so it cannot tell when the deployed service
+# stops accepting the page's real payload. This runs one real add against it:
+# keys and ciphertexts from node-tfhe at the page's own tfhe version.
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install node-tfhe at the page's tfhe version
+        run: npm install --no-save --no-package-lock "node-tfhe@$(node -p "require('./package.json').dependencies.tfhe")"
+      - name: One encrypted add against the deployed Oracle
+        run: node scripts/live-oracle-smoke.mjs

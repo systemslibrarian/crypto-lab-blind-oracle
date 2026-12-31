@@ -20,6 +20,14 @@ updates:
     schedule:
       interval: 'weekly'
     open-pull-requests-limit: 5
+    # tfhe must stay on the line the Oracle reads (TFHE-rs 1.8 in
+    # systemslibrarian/blind-oracle-api): a server key serialized by tfhe 1.9 is
+    # rejected there, which broke the live add on 31 December 2026. Patch
+    # releases on 1.8 still come through; a minor or major move has to be made
+    # together with the Oracle's pin. tests/tfhe-wire.node.mjs enforces the same.
+    ignore:
+      - dependency-name: 'tfhe'
+        update-types: ['version-update:semver-minor', 'version-update:semver-major']
     groups:
       npm-minor-and-patch:
         patterns:
